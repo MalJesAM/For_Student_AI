@@ -149,15 +149,30 @@
             border-left: 4px solid #7660ed;
             line-height: 1.7;
         }
+
+        .question {
+            margin-top: 25px;
+            background: #1c1e29;
+            padding: 20px 25px;
+            border-radius: 18px;
+            border-left: 4px solid #73dba2;
+            line-height: 1.6;
+        }
+
+        .question h3 {
+            color: #73dba2;
+            margin-top: 0;
+        }
  
         .answer h3 {
             color: #a99aff;
             margin-top: 0;
         }
  
-        .answer p {
+        .answer p, .question p {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
+            margin-bottom: 0;
         }
  
         footer {
@@ -202,32 +217,27 @@
             Твой персональный AI-ассистент
         </p>
  
-        
- 
         <form method="POST" action="/">
 
             <div class="cards">
-                    <label  class="card"> Программирование
-                        <input type="radio" placeholder="Программирование" name="role" value="programming">
-                    </label>
-                    <label class="card">🌍 Изучение языков
-                        <input type="radio" placeholder="Изучение языков" name="role" value="language">
-                    </label>
-                    <label class="card">💡 Генерация идей
-                        <input type="radio" placeholder="Генерация идей" name="role" value="idea">
-                    </label>
-                    <label class="card">📚 Помощь в обучении
-                        <input type="radio" placeholder="Помощь в обучении" name="role" value="teacher">
-                    </label>
-                    <label class="card"> Игры
-                        <input type="radio" placeholder="Игры" name="role" value="game">
-                    </label>
-                    <label class="card"> Музыка и песни
-                        <input type="radio" placeholder="Музыка и песни" name="role" value="music">
-                    </label>
-           
-                    
-           
+                <label class="card"> Программирование
+                    <input type="radio" name="role" value="programming" {% if role == "programming" %}checked{% endif %}>
+                </label>
+                <label class="card">🌍 Изучение языков
+                    <input type="radio" name="role" value="language" {% if role == "language" %}checked{% endif %}>
+                </label>
+                <label class="card">💡 Генерация идей
+                    <input type="radio" name="role" value="idea" {% if role == "idea" %}checked{% endif %}>
+                </label>
+                <label class="card">📚 Помощь в обучении
+                    <input type="radio" name="role" value="teacher" {% if role == "teacher" %}checked{% endif %}>
+                </label>
+                <label class="card"> Игры
+                    <input type="radio" name="role" value="game" {% if role == "game" %}checked{% endif %}>
+                </label>
+                <label class="card"> Музыка и песни
+                    <input type="radio" name="role" value="music" {% if role == "music" %}checked{% endif %}>
+                </label>
             </div>
 
             <label for="length">
@@ -235,50 +245,65 @@
             </label>
 
             <select name="length" id="length">
-                <option value="short"
-                {% if mode == "short" %}selected{% endif %}>
-                Short answer
+                <option value="short" {% if length == "short" %}selected{% endif %}>
+                    Short answer
                 </option>
+                <option value="medium" {% if length == "medium" %}selected{% endif %}>
+                    Medium answer
+                </option>
+                <option value="long" {% if length == "long" %}selected{% endif %}>
+                    Long answer
+                </option>
+            </select>
 
-                <option value="medium"
-                {% if mode == "medium" %}selected{% endif %}>
-                Short answer
-                </option>
 
-                <option value="long"
-                {% if mode == "long" %}selected{% endif %}>
-                Short answer
+            <label for="familiarity">
+                Левел формальности
+            </label>
+
+            <label for="style">Стиль ответа</label>
+            <select name="style" id="style">
+                <option value="casual" {% if style == "casual" %}selected{% endif %}>
+                    Casual — вежливый
                 </option>
+                <option value="friendly" {% if style == "friendly" %}selected{% endif %}>
+                    Friendly — дружеский
+                </option>
+                <option value="formal" {% if style == "formal" %}selected{% endif %}>
+                    Formal — официальный
+                </option>
+            </select>
+
+
+            <label for="language">
+                Язык ответа
+            </label>
+
+            <select name="language" id="language">
+                <option value="azerbaijani">Azerbaijani language</option>
             </select>
 
             <label for="mode">
                 Уровень рассуждения
             </label>
- 
+
             <select name="mode" id="mode">
- 
-                <option value="low"
-                    {% if mode == "low" %}selected{% endif %}>
+                <option value="low" {% if mode == "low" %}selected{% endif %}>
                     Low — быстрый
                 </option>
- 
-                <option value="medium"
-                    {% if mode == "medium" %}selected{% endif %}>
+                <option value="medium" {% if mode == "medium" %}selected{% endif %}>
                     Medium — сбалансированный
                 </option>
- 
-                <option value="high"
-                    {% if mode == "high" %}selected{% endif %}>
+                <option value="high" {% if mode == "high" %}selected{% endif %}>
                     High — глубокий
                 </option>
- 
             </select>
  
             <div class="input-row">
- 
                 <input
                     type="text"
                     name="quest"
+                    value="{{ text }}"
                     placeholder="Введите ваш вопрос..."
                     required
                 >
@@ -286,22 +311,26 @@
                 <button type="submit">
                     Отправить
                 </button>
- 
             </div>
  
         </form>
  
         <p class="mode-info">
-            Текущий режим: {{ mode }}
+            Текущий режим: {{ mode }} | Длина: {{ length }}
         </p>
+
+        {% if text %}
+        <div class="question">
+            <h3>Ваш вопрос</h3>
+            <p>{{ text }}</p>
+        </div>
+        {% endif %}
  
         {% if answer %}
- 
         <div class="answer">
             <h3>Student AI</h3>
             <p>{{ answer }}</p>
         </div>
- 
         {% endif %}
  
     </div>
